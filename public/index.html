@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistem Keuangan</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="icon" aria-hidden="true">💼</span>
+                <div>
+                    <div class="title">Sistem Keuangan</div>
+                    <div class="subtitle">Catat pemasukan/pengeluaran dengan AI chat</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btnShare" class="chip" type="button" title="Dibagi">Dibagi</button>
+                <button id="btnReset" class="chip chip-danger" type="button" title="Hapus data">Hapus data</button>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="metric">
+                <div class="label">Pemasukan</div>
+                <div class="value" id="totalIncome">0</div>
+            </div>
+            <div class="metric">
+                <div class="label">Pengeluaran</div>
+                <div class="value" id="totalExpense">0</div>
+            </div>
+            <div class="metric">
+                <div class="label">Saldo</div>
+                <div class="value" id="balance">0</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Obrolan -->
+        <section class="view viewChat" id="viewChat">
+            <div class="card">
+                <div class="view-header">
+                    <h2>Obrolan</h2>
+                    <div class="hint">Contoh: “pengeluaran makan 25000 tanggal 2026-06-01 catatan nasi goreng”</div>
+                </div>
+
+                <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+                <form id="chatForm" class="chat-form">
+                    <input id="chatInput" type="text" placeholder="Ketik transaksi..." autocomplete="off" />
+                    <button class="btn" type="submit">Kirim</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard / daftar transaksi -->
+        <section class="view viewDash active" id="viewDashboard">
+            <div class="card">
+                <div class="view-header">
+                    <h2>Daftar Transaksi</h2>
+                    <div class="hint">Ketuk 🗑️ untuk menghapus transaksi</div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Tipe</th>
+                                <th>Kategori</th>
+                                <th>Catatan</th>
+                                <th class="right">Jumlah</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="txBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Riwayat (opsional: sama dengan daftar, tapi dipisah view) -->
+        <section class="view viewHistory" id="viewHistory">
+            <div class="card">
+                <div class="view-header">
+                    <h2>Riwayat</h2>
+                    <div class="hint">Urut terbaru ke terlama</div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Tipe</th>
+                                <th>Kategori</th>
+                                <th>Catatan</th>
+                                <th class="right">Jumlah</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="txBodyHistory"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi">
+        <button class="bn-btn bn-active" id="tabChat" type="button">
+            <span class="bn-icon" aria-hidden="true">💬</span>
+            <span class="bn-label">Obrolan</span>
+        </button>
+        <button class="bn-btn" id="tabDashboard" type="button">
+            <span class="bn-icon" aria-hidden="true">📊</span>
+            <span class="bn-label">Dasbor</span>
+        </button>
+        <button class="bn-btn" id="tabHistory" type="button">
+            <span class="bn-icon" aria-hidden="true">🕘</span>
+            <span class="bn-label">Riwayat</span>
+        </button>
+    </nav>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
